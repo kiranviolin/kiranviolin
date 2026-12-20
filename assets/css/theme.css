@@ -93,10 +93,10 @@ hr{border-color:var(--line)}
 .header .social-icons{justify-content:flex-start;max-width:none;gap:26px;padding-top:28px!important;margin:0 0 0 -15px}
 .header .social-icons .social-item{line-height:1}
 .header .social-icons .social-link{display:inline-block;font-size:18px;line-height:1}
-.header .hero-btn{display:inline-block;padding:12px 34px;font-size:1rem;letter-spacing:.5px;text-decoration:none}
+.header .hero-btn{display:inline-block;padding:15px 42px;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:4px;text-decoration:none}
 @media (max-width:767.98px){
   .header .social-icons{margin:0;padding-left:0;padding-top:24px!important}
-  .header .hero-btn{padding:11px 28px}
+  .header .hero-btn{padding:13px 30px;font-size:1.1rem;letter-spacing:2px}
 }
 
 /* Responsive spacing: same side margins and section padding on every screen */
