@@ -85,6 +85,11 @@ dialog.lic .err{color:#ff8e8e;font-size:.85rem;min-height:1.2em}
 dialog.lic .row2{display:flex;gap:10px}
 dialog.lic .row2 .btn{flex:1}
 dialog.lic .hint{font-size:.8rem;color:#5f6978}
+dialog.lic .price{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:#0a0c11}
+dialog.lic .price span{color:var(--fg);font-size:1rem}
+dialog.lic .price b{font:700 1.9rem var(--body);color:var(--gold2)}
+dialog.lic textarea{width:100%;min-height:120px;border-radius:14px;border:1px solid var(--line);background:#0a0c11;color:var(--fg);padding:12px 14px;font:500 .8rem var(--mono);word-break:break-all;resize:none}
+dialog.lic .ok{color:#8fe3a8;font-size:.9rem;min-height:1.2em}
 
 /* hero */
 .hero{padding-block:clamp(48px,9vw,110px) clamp(40px,6vw,80px);display:grid;gap:clamp(36px,5vw,64px)}
@@ -216,7 +221,7 @@ footer strong{color:var(--gold2);font-weight:600}
       <p class="lead">BandTracks cues and plays every song in your Logic Pro project, and shows your band the chords as they come. Press Play on a tablet. Everyone on stage reads the same four bars.</p>
       <div class="actions">
         <a class="btn gold big" href="https://drive.google.com/file/d/1Iy9tNIiY5Bng31tYwM1q4X-o9poCfcil/view?usp=sharing" target="_blank" rel="noopener">Download</a>
-        <button class="btn big outline-gold" type="button" data-open-licence>Get licence</button>
+        <button class="btn big outline-gold" type="button" data-open-licence>Buy licence</button>
       </div>
     </div>
 
@@ -291,7 +296,7 @@ footer strong{color:var(--gold2);font-weight:600}
         <span class="eyebrow">Get BandTracks</span>
         <h2>One licence for each Mac.</h2>
         <p class="lead">Your licence is made for your Mac and lasts for the time you agree on, or until a date you choose. It works offline, so no internet is needed on stage.</p>
-        <div><button class="btn gold" type="button" data-open-licence>Get licence</button> <a class="btn" href="#faq" style="margin-left:8px">Questions first?</a></div>
+        <div><button class="btn gold" type="button" data-open-licence>Buy licence</button> <a class="btn" href="#faq" style="margin-left:8px">Questions first?</a></div>
       </div>
       <ol>
         <li><span><b>Install BandTracks.</b> Open the DMG and drag the app to Applications.</span></li>
@@ -344,17 +349,33 @@ footer strong{color:var(--gold2);font-weight:600}
 
 <dialog class="lic" id="licDlg" aria-labelledby="licTitle">
   <h2 id="licTitle">Get your licence</h2>
-  <p>Open BandTracks on your Mac, copy the Machine ID from the licence screen and paste it here. After payment your key is made for that Mac.</p>
+  <p>Open BandTracks on your Mac, copy the Machine ID from the licence screen and paste it here. Pay once (₹499) and your 1-year key appears here straight away, made for that Mac.</p>
+  <div class="price"><span>1-year licence</span><b>₹499</b></div>
   <form id="licForm" novalidate>
     <label>Your name<input id="licName" autocomplete="name" placeholder="Name (optional)"></label>
     <label>Machine ID<input id="licId" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="19" placeholder="A1B2-C3D4-E5F6-0789"></label>
     <div class="err" id="licErr" role="alert"></div>
     <div class="row2">
       <button class="btn" type="button" id="licCancel">Cancel</button>
-      <button class="btn gold" type="submit" id="licPay">Pay &amp; apply licence</button>
+      <button class="btn gold" type="submit" id="licPay">Buy licence</button>
     </div>
-    <div class="hint">Secure payment by Razorpay: UPI, cards, netbanking. <a href="#" id="licWa" style="color:var(--gold2);text-decoration:underline">Prefer WhatsApp? Request without paying</a></div>
+    <div class="hint">Secure payment by Razorpay: UPI, cards, netbanking.</div>
   </form>
+</dialog>
+<dialog class="lic" id="keyDlg" aria-labelledby="keyTitle">
+  <h2 id="keyTitle">Payment received. Here is your key</h2>
+  <p id="keyInfo">Open BandTracks, go to the licence screen, paste this key and the app unlocks.</p>
+  <div style="display:grid;gap:14px;margin-top:18px">
+    <textarea id="keyText" readonly></textarea>
+    <div class="ok" id="keyOk" role="status"></div>
+    <div class="err" id="keyErr" role="alert"></div>
+    <div class="row2">
+      <button class="btn" type="button" id="keyWa">WhatsApp us</button>
+      <button class="btn gold" type="button" id="keyCopy">Copy key</button>
+    </div>
+    <div class="hint">Save this key somewhere safe. It works only on the Mac with the Machine ID you entered.</div>
+  </div>
+  <div class="row2" style="margin-top:14px"><button class="btn" type="button" id="keyClose">Close</button></div>
 </dialog>
 <script>
 (function(){
@@ -383,8 +404,37 @@ footer strong{color:var(--gold2);font-weight:600}
   function loadRzp(){return new Promise(function(ok,no){
     if(window.Razorpay)return ok();
     var s=document.createElement("script");s.src="https://checkout.razorpay.com/v1/checkout.js";s.onload=ok;s.onerror=function(){no(new Error("Could not load the payment window. Check your internet."))};document.head.appendChild(s)})}
-  function busy(on){payBtn.disabled=on;payBtn.textContent=on?"Please wait…":"Pay & apply licence"}
-  document.getElementById("licWa").addEventListener("click",function(e){e.preventDefault();if(valid()){wa();close()}});
+  function busy(on){payBtn.disabled=on;payBtn.textContent=on?"Please wait…":"Buy licence"}
+  var keyDlg=document.getElementById("keyDlg"),keyText=document.getElementById("keyText"),
+      keyOk=document.getElementById("keyOk"),keyErr=document.getElementById("keyErr"),keyInfo=document.getElementById("keyInfo"),
+      keyTitle=document.getElementById("keyTitle"),keyCopy=document.getElementById("keyCopy"),keyWa=document.getElementById("keyWa"),lastPay="";
+  function openKey(){if(keyDlg.showModal)keyDlg.showModal();else keyDlg.setAttribute("open","")}
+  document.getElementById("keyClose").addEventListener("click",function(){keyDlg.close?keyDlg.close():keyDlg.removeAttribute("open")});
+  keyWa.addEventListener("click",function(){wa("Payment done. Please send my BandTracks licence key.\nPayment ID: "+lastPay)});
+  keyCopy.addEventListener("click",function(){
+    keyText.select();
+    var done=function(){keyOk.textContent="Key copied."};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(keyText.value).then(done,function(){document.execCommand("copy");done()});
+    else{document.execCommand("copy");done()}});
+  function showKey(res,tries){
+    tries=tries||0;lastPay=res.razorpay_payment_id;
+    keyText.value="Making your key…";keyOk.textContent="";keyErr.textContent="";keyCopy.disabled=true;
+    keyTitle.textContent="Payment received";keyInfo.textContent="Your payment ID is "+lastPay+". Making your licence key…";
+    if(!keyDlg.open)openKey();
+    fetch(API_BASE+"/api/license",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({orderId:res.razorpay_order_id,paymentId:res.razorpay_payment_id,signature:res.razorpay_signature})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok){var e=new Error(d.error||"Could not make the key");e.status=r.status;throw e}return d})})
+    .then(function(d){
+      keyText.value=d.key;keyCopy.disabled=false;
+      keyTitle.textContent="Your BandTracks licence key";
+      keyInfo.textContent="Open BandTracks, go to the licence screen, paste this key and the app unlocks. Valid until "+new Date(d.validUntil).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"})+".";
+    })
+    .catch(function(x){
+      if(x.status===409&&tries<4){setTimeout(function(){showKey(res,tries+1)},3000);return}
+      keyText.value="";keyErr.textContent=(x.message||"Could not make the key.")+" Payment ID: "+lastPay;
+      keyInfo.textContent="Your payment went through. Tap WhatsApp us and we will send your key.";
+    });
+  }
   form.addEventListener("submit",function(e){
     e.preventDefault();
     if(!valid())return;
@@ -397,11 +447,7 @@ footer strong{color:var(--gold2);font-weight:600}
       var rz=new Razorpay({key:o.keyId,order_id:o.orderId,amount:o.amount,currency:o.currency,
         name:"BandTracks",description:"BandTracks licence for Mac "+idIn.value,theme:{color:"#d6b36a"},
         prefill:{name:nameIn.value.trim()},notes:{machine_id:idIn.value},
-        handler:function(res){
-          close();busy(false);
-          wa("Payment done. Please send my BandTracks licence key.\nPayment ID: "+res.razorpay_payment_id);
-          alert("Payment received. Your licence key will be sent for Machine ID "+idIn.value+". WhatsApp will open so you can confirm your payment ID.");
-        },
+        handler:function(res){close();busy(false);showKey(res)},
         modal:{ondismiss:function(){busy(false);open()}}});
       rz.on("payment.failed",function(r){busy(false);open();err.textContent=(r.error&&r.error.description)||"Payment failed. Please try again."});
       close();rz.open()})})
