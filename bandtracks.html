@@ -65,6 +65,26 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;margin:0 calc
 .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1306;border-color:transparent}
 .btn.gold:hover{background:linear-gradient(180deg,#f6e2ac,#dcb96f)}
 .nav .btn{height:40px;padding:0 18px}
+.btn.big{height:64px;padding:0 40px;font-size:1.15rem;font-weight:700}
+.btn.gold.big{box-shadow:0 12px 40px -12px rgba(214,179,106,.55)}
+.btn.outline-gold{border-color:var(--gold);color:var(--gold2)}
+.btn.outline-gold:hover{background:rgba(214,179,106,.1);border-color:var(--gold2)}
+@media (max-width:480px){.hero .actions .btn.big{flex:1 1 100%}}
+
+/* licence request dialog */
+dialog.lic{width:min(460px,calc(100vw - 32px));border:1px solid #3b3321;border-radius:24px;background:var(--panel);color:var(--fg);padding:28px;box-shadow:0 40px 120px -20px #000}
+dialog.lic::backdrop{background:rgba(3,4,6,.72);backdrop-filter:blur(4px)}
+dialog.lic h2{font-size:1.6rem;margin-bottom:8px}
+dialog.lic p{color:var(--mute);font-size:.95rem}
+dialog.lic form{display:grid;gap:14px;margin-top:18px}
+dialog.lic label{display:grid;gap:6px;font:600 .8rem var(--body);letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+dialog.lic input{height:50px;border-radius:14px;border:1px solid var(--line);background:#0a0c11;color:var(--fg);padding:0 16px;font:500 1rem var(--body);text-transform:none;letter-spacing:0}
+dialog.lic input#licId{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+dialog.lic input:focus{outline:2px solid var(--gold);outline-offset:1px}
+dialog.lic .err{color:#ff8e8e;font-size:.85rem;min-height:1.2em}
+dialog.lic .row2{display:flex;gap:10px}
+dialog.lic .row2 .btn{flex:1}
+dialog.lic .hint{font-size:.8rem;color:#5f6978}
 
 /* hero */
 .hero{padding-block:clamp(48px,9vw,110px) clamp(40px,6vw,80px);display:grid;gap:clamp(36px,5vw,64px)}
@@ -184,7 +204,7 @@ footer strong{color:var(--gold2);font-weight:600}
     <nav aria-label="Main">
       <a href="#features">Features</a><a href="#how">How it works</a><a href="#devices">Screens</a><a href="#faq">FAQ</a><a href="./">Kiran Violin</a>
     </nav>
-    <a class="btn gold" href="https://drive.google.com/file/d/1Iy9tNIiY5Bng31tYwM1q4X-o9poCfcil/view?usp=sharing">Download</a>
+    <a class="btn gold" href="https://drive.google.com/file/d/1Iy9tNIiY5Bng31tYwM1q4X-o9poCfcil/view?usp=sharing" target="_blank" rel="noopener">Download</a>
   </div>
 </header>
 
@@ -195,8 +215,8 @@ footer strong{color:var(--gold2);font-weight:600}
       <h1>Run the whole show <span>from one screen.</span></h1>
       <p class="lead">BandTracks cues and plays every song in your Logic Pro project, and shows your band the chords as they come. Press Play on a tablet. Everyone on stage reads the same four bars.</p>
       <div class="actions">
-        <a class="btn gold" href="https://drive.google.com/file/d/1Iy9tNIiY5Bng31tYwM1q4X-o9poCfcil/view?usp=sharing">Download</a>
-        <a class="btn" href="#how">See how it works</a>
+        <a class="btn gold big" href="https://drive.google.com/file/d/1Iy9tNIiY5Bng31tYwM1q4X-o9poCfcil/view?usp=sharing" target="_blank" rel="noopener">Download</a>
+        <button class="btn big outline-gold" type="button" data-open-licence>Get licence</button>
       </div>
     </div>
 
@@ -271,7 +291,7 @@ footer strong{color:var(--gold2);font-weight:600}
         <span class="eyebrow">Get BandTracks</span>
         <h2>One licence for each Mac.</h2>
         <p class="lead">Your licence is made for your Mac and lasts for the time you agree on, or until a date you choose. It works offline, so no internet is needed on stage.</p>
-        <div><a class="btn gold" href="./#contact">Request a licence</a> <a class="btn" href="#faq" style="margin-left:8px">Questions first?</a></div>
+        <div><button class="btn gold" type="button" data-open-licence>Get licence</button> <a class="btn" href="#faq" style="margin-left:8px">Questions first?</a></div>
       </div>
       <ol>
         <li><span><b>Install BandTracks.</b> Open the DMG and drag the app to Applications.</span></li>
@@ -319,6 +339,46 @@ footer strong{color:var(--gold2);font-weight:600}
   build();
   setInterval(function(){left=left>0?left-1:songs[0].len;time.textContent=fmt(left);prog.style.width=(100-left/songs[0].len*100).toFixed(1)+"%"},1000);
   setInterval(next,2400);
+})();
+</script>
+
+<dialog class="lic" id="licDlg" aria-labelledby="licTitle">
+  <h2 id="licTitle">Get your licence</h2>
+  <p>Open BandTracks on your Mac, copy the Machine ID from the licence screen and paste it here. Your request goes to kiranviolin on WhatsApp.</p>
+  <form id="licForm" novalidate>
+    <label>Your name<input id="licName" autocomplete="name" placeholder="Name (optional)"></label>
+    <label>Machine ID<input id="licId" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="19" placeholder="A1B2-C3D4-E5F6-0789"></label>
+    <div class="err" id="licErr" role="alert"></div>
+    <div class="row2">
+      <button class="btn" type="button" id="licCancel">Cancel</button>
+      <button class="btn gold" type="submit">Apply licence</button>
+    </div>
+    <div class="hint">WhatsApp opens with the message ready. Press send to finish the request.</div>
+  </form>
+</dialog>
+<script>
+(function(){
+  var NUMBER="918086980338";
+  var dlg=document.getElementById("licDlg"),form=document.getElementById("licForm"),
+      idIn=document.getElementById("licId"),nameIn=document.getElementById("licName"),err=document.getElementById("licErr");
+  function open(){err.textContent="";if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");setTimeout(function(){idIn.focus()},30)}
+  function close(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")}
+  document.querySelectorAll("[data-open-licence]").forEach(function(b){b.addEventListener("click",open)});
+  document.getElementById("licCancel").addEventListener("click",close);
+  dlg.addEventListener("click",function(e){if(e.target===dlg)close()});
+  idIn.addEventListener("input",function(){
+    var h=idIn.value.replace(/[^0-9a-fA-F]/g,"").toUpperCase().slice(0,16);
+    idIn.value=h.replace(/(.{4})(?=.)/g,"$1-");err.textContent="";
+  });
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var hex=idIn.value.replace(/-/g,"");
+    if(!/^[0-9A-F]{16}$/.test(hex)){err.textContent="The Machine ID should look like A1B2-C3D4-E5F6-0789.";idIn.focus();return}
+    var name=nameIn.value.trim();
+    var msg="Hello kiranviolin, I would like a BandTracks licence.\n"+(name?"Name: "+name+"\n":"")+"Machine ID: "+idIn.value;
+    window.open("https://wa.me/"+NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
+    close();
+  });
 })();
 </script>
 
