@@ -523,10 +523,10 @@ footer strong{color:var(--gold2);font-weight:600}
 <script>if(location.protocol==="file:"){document.querySelectorAll('a[href="./"]').forEach(function(a){a.href="index.html"});document.querySelectorAll('a[href="./#contact"]').forEach(function(a){a.href="index.html#contact"})}</script>
 <script>
 (function(){
-  var URL_="https://github.com/kiranviolin/bandtracks-releases/releases/latest/download/BandTracks.zip",DELAY=3000,btns=document.querySelectorAll("a[data-download]"),busy=false,note=null;
+  var URL_="https://github.com/kiranviolin/bandtracks-releases/releases/latest/download/BandTracks.zip",DELAY=3000,btns=document.querySelectorAll("a[data-download]"),busy=false,note=null,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   function start(){var a=document.createElement("a");a.href=URL_;a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
   btns.forEach(function(b){b.dataset.label=b.textContent;b.addEventListener("click",function(e){
-    e.preventDefault();if(busy)return;busy=true;
+    if(IOS)return;e.preventDefault();if(busy)return;busy=true;
     btns.forEach(function(x){x.classList.add("dl-busy");x.innerHTML='<span class="dl-spin" aria-hidden="true"></span>Preparing your download\u2026<span class="dl-bar"></span>'});
     setTimeout(function(){
       start();
