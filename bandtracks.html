@@ -344,23 +344,26 @@ footer strong{color:var(--gold2);font-weight:600}
 
 <dialog class="lic" id="licDlg" aria-labelledby="licTitle">
   <h2 id="licTitle">Get your licence</h2>
-  <p>Open BandTracks on your Mac, copy the Machine ID from the licence screen and paste it here. Your request goes to kiranviolin on WhatsApp.</p>
+  <p>Open BandTracks on your Mac, copy the Machine ID from the licence screen and paste it here. After payment your key is made for that Mac.</p>
   <form id="licForm" novalidate>
     <label>Your name<input id="licName" autocomplete="name" placeholder="Name (optional)"></label>
     <label>Machine ID<input id="licId" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="19" placeholder="A1B2-C3D4-E5F6-0789"></label>
     <div class="err" id="licErr" role="alert"></div>
     <div class="row2">
       <button class="btn" type="button" id="licCancel">Cancel</button>
-      <button class="btn gold" type="submit">Apply licence</button>
+      <button class="btn gold" type="submit" id="licPay">Pay &amp; apply licence</button>
     </div>
-    <div class="hint">WhatsApp opens with the message ready. Press send to finish the request.</div>
+    <div class="hint">Secure payment by Razorpay: UPI, cards, netbanking. <a href="#" id="licWa" style="color:var(--gold2);text-decoration:underline">Prefer WhatsApp? Request without paying</a></div>
   </form>
 </dialog>
 <script>
 (function(){
   var NUMBER="918086980338";
+  // Set this to your Vercel project URL once, for example "https://bandtracks-pay.vercel.app". While it is empty the form falls back to WhatsApp.
+  var API_BASE="https://kiranviolinpayments.vercel.app";
   var dlg=document.getElementById("licDlg"),form=document.getElementById("licForm"),
-      idIn=document.getElementById("licId"),nameIn=document.getElementById("licName"),err=document.getElementById("licErr");
+      idIn=document.getElementById("licId"),nameIn=document.getElementById("licName"),err=document.getElementById("licErr"),
+      payBtn=document.getElementById("licPay");
   function open(){err.textContent="";if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");setTimeout(function(){idIn.focus()},30)}
   function close(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")}
   document.querySelectorAll("[data-open-licence]").forEach(function(b){b.addEventListener("click",open)});
@@ -370,14 +373,39 @@ footer strong{color:var(--gold2);font-weight:600}
     var h=idIn.value.replace(/[^0-9a-fA-F]/g,"").toUpperCase().slice(0,16);
     idIn.value=h.replace(/(.{4})(?=.)/g,"$1-");err.textContent="";
   });
+  function valid(){
+    if(!/^[0-9A-F]{16}$/.test(idIn.value.replace(/-/g,""))){err.textContent="The Machine ID should look like A1B2-C3D4-E5F6-0789.";idIn.focus();return false}
+    return true}
+  function wa(extra){
+    var name=nameIn.value.trim();
+    var msg=(extra||"Hello kiranviolin, I would like a BandTracks licence.")+"\n"+(name?"Name: "+name+"\n":"")+"Machine ID: "+idIn.value;
+    window.open("https://wa.me/"+NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener")}
+  function loadRzp(){return new Promise(function(ok,no){
+    if(window.Razorpay)return ok();
+    var s=document.createElement("script");s.src="https://checkout.razorpay.com/v1/checkout.js";s.onload=ok;s.onerror=function(){no(new Error("Could not load the payment window. Check your internet."))};document.head.appendChild(s)})}
+  function busy(on){payBtn.disabled=on;payBtn.textContent=on?"Please wait…":"Pay & apply licence"}
+  document.getElementById("licWa").addEventListener("click",function(e){e.preventDefault();if(valid()){wa();close()}});
   form.addEventListener("submit",function(e){
     e.preventDefault();
-    var hex=idIn.value.replace(/-/g,"");
-    if(!/^[0-9A-F]{16}$/.test(hex)){err.textContent="The Machine ID should look like A1B2-C3D4-E5F6-0789.";idIn.focus();return}
-    var name=nameIn.value.trim();
-    var msg="Hello kiranviolin, I would like a BandTracks licence.\n"+(name?"Name: "+name+"\n":"")+"Machine ID: "+idIn.value;
-    window.open("https://wa.me/"+NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
-    close();
+    if(!valid())return;
+    if(API_BASE.indexOf("YOUR-PROJECT")>-1){wa();close();return}
+    busy(true);
+    fetch(API_BASE+"/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name:nameIn.value.trim(),machineId:idIn.value})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Payment could not start");return d})})
+    .then(function(o){return loadRzp().then(function(){
+      var rz=new Razorpay({key:o.keyId,order_id:o.orderId,amount:o.amount,currency:o.currency,
+        name:"BandTracks",description:"BandTracks licence for Mac "+idIn.value,theme:{color:"#d6b36a"},
+        prefill:{name:nameIn.value.trim()},notes:{machine_id:idIn.value},
+        handler:function(res){
+          close();busy(false);
+          wa("Payment done. Please send my BandTracks licence key.\nPayment ID: "+res.razorpay_payment_id);
+          alert("Payment received. Your licence key will be sent for Machine ID "+idIn.value+". WhatsApp will open so you can confirm your payment ID.");
+        },
+        modal:{ondismiss:function(){busy(false)}}});
+      rz.on("payment.failed",function(r){busy(false);err.textContent=(r.error&&r.error.description)||"Payment failed. Please try again."});
+      rz.open()})})
+    .catch(function(x){busy(false);err.textContent=x.message||"Something went wrong. Please try again."});
   });
 })();
 </script>
