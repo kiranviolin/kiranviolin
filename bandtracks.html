@@ -364,7 +364,7 @@ footer strong{color:var(--gold2);font-weight:600}
   var dlg=document.getElementById("licDlg"),form=document.getElementById("licForm"),
       idIn=document.getElementById("licId"),nameIn=document.getElementById("licName"),err=document.getElementById("licErr"),
       payBtn=document.getElementById("licPay");
-  function open(){err.textContent="";if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");setTimeout(function(){idIn.focus()},30)}
+  function open(){err.textContent="";if(dlg.open)return;if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");setTimeout(function(){idIn.focus()},30)}
   function close(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")}
   document.querySelectorAll("[data-open-licence]").forEach(function(b){b.addEventListener("click",open)});
   document.getElementById("licCancel").addEventListener("click",close);
@@ -402,9 +402,9 @@ footer strong{color:var(--gold2);font-weight:600}
           wa("Payment done. Please send my BandTracks licence key.\nPayment ID: "+res.razorpay_payment_id);
           alert("Payment received. Your licence key will be sent for Machine ID "+idIn.value+". WhatsApp will open so you can confirm your payment ID.");
         },
-        modal:{ondismiss:function(){busy(false)}}});
-      rz.on("payment.failed",function(r){busy(false);err.textContent=(r.error&&r.error.description)||"Payment failed. Please try again."});
-      rz.open()})})
+        modal:{ondismiss:function(){busy(false);open()}}});
+      rz.on("payment.failed",function(r){busy(false);open();err.textContent=(r.error&&r.error.description)||"Payment failed. Please try again."});
+      close();rz.open()})})
     .catch(function(x){busy(false);err.textContent=x.message||"Something went wrong. Please try again."});
   });
 })();
