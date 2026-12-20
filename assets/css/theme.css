@@ -1,0 +1,122 @@
+/* BandTracks theme: black stage + gold accent. Loaded after johndoe.css, so it only changes colours and fonts. */
+:root{
+  --bg:#07080b; --bg2:#0d1016; --panel:#12161e; --line:#222a36;
+  --fg:#eef0f4; --mute:#9aa3b2; --gold:#d6b36a; --gold2:#f0d79a;
+}
+html{color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6,.navbar .nav-link,.header-title{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;color:var(--fg)}
+::selection{background:var(--gold);color:#1a1306}
+a{color:var(--gold)}
+a:hover{color:var(--gold2)}
+hr{border-color:var(--line)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* accent colour: pink -> gold */
+.text-danger,.text-primary{color:var(--gold)!important}
+.line,.contact .contact-title::after{background:var(--gold)}
+.social-icons .social-link:hover{color:var(--gold2)}
+.text-dark{color:var(--fg)!important}
+.text-muted{color:var(--mute)!important}
+.subtitle{color:var(--mute)}
+.mt-20,.info li,.info span{color:var(--mute)}
+.info li span{color:var(--gold2)}
+
+/* navbar */
+.navbar.bg-white,.bg-white{background:rgba(7,8,11,.86)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.navbar{box-shadow:none;border-bottom:1px solid var(--line)}
+.navbar-light .navbar-nav .nav-link{color:var(--mute)}
+.navbar-light .navbar-nav .nav-link:hover,.navbar-light .navbar-nav .nav-link:focus,.navbar .nav-link.active{color:var(--gold2)!important}
+.navbar-light .navbar-toggler{border-color:var(--line)}
+.navbar-toggler-icon{filter:invert(1)}
+.navbar .brand .brand-img{border:10px solid var(--bg);box-shadow:0 0 0 1px #3b3321}
+.navbar .brand .brand-txt .brand-title{color:var(--fg)}
+.navbar .brand .brand-txt .brand-subtitle{color:var(--mute)}
+@media (max-width:991.98px){.navbar-collapse{background:var(--bg)}}
+
+/* hero */
+.header{background-image:linear-gradient(to top,rgba(7,8,11,.82),rgba(7,8,11,.42)),url(../imgs/header.webp)}
+@media (max-width:767.98px){.header{background-image:linear-gradient(to top,rgba(7,8,11,.82),rgba(7,8,11,.42)),url(../imgs/header-sm.webp)}}
+.header .header-content .header-title{color:var(--gold2);opacity:1}
+.header .header-content .header-subtitle,.header .header-content .header-mono{color:var(--fg)}
+.header .social-link{color:var(--fg)!important}
+
+/* sections */
+.about-section{border-bottom:1px solid var(--line)}
+.about-section .about-card{border-right:1px solid var(--line)}
+.section.bg-custom-gray,.bg-custom-gray{background:var(--bg2)}
+.video-gallery iframe{border-radius:14px;border:1px solid var(--line);background:#000}
+
+/* portfolio */
+.portfolio .portfolio-container .portfolio-item{border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.portfolio .portfolio-container .portfolio-item .content-holder{background:rgba(214,179,106,.9);color:#1a1306}
+.portfolio .portfolio-container .portfolio-item .content-holder .title,
+.portfolio .portfolio-container .portfolio-item .content-holder .subtitle{color:#1a1306}
+.portfolio .portfolio-container .portfolio-item a.item-link{position:absolute;inset:0;z-index:3}
+.portfolio .filters a{color:var(--fg)}
+.portfolio .filters a.active{background:var(--gold);color:#1a1306}
+
+/* contact */
+.contact .contact-form-card,.contact .contact-info-card{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.contact .contact-title{color:var(--fg)}
+.form-control{background:#0a0c11;border:1px solid var(--line);color:var(--fg);border-radius:12px}
+.form-control:focus{background:#0a0c11;color:var(--fg);border-color:var(--gold);box-shadow:0 0 0 .2rem rgba(214,179,106,.2)}
+.form-control::placeholder{color:#6b7484}
+.contact h6{color:var(--fg)}
+
+/* buttons */
+.btn-primary,.btn-primary:focus{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent;color:#1a1306;font-weight:600;border-radius:999px}
+.btn-primary:hover,.btn-primary:not(:disabled):not(.disabled):active{background:linear-gradient(180deg,#f6e2ac,#dcb96f);border-color:transparent;color:#1a1306}
+.btn-primary:focus{box-shadow:0 0 0 .2rem rgba(214,179,106,.3)}
+
+/* footer */
+.footer{background:#0a0c11;border-top:1px solid var(--line)}
+
+/* videos: a thumbnail until tapped, so the page does not load six YouTube players at once */
+.video-gallery{position:relative}
+.yt-facade{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0c11;transition:border-color .25s,transform .25s}
+.yt-facade:hover{border-color:#3b3321;transform:translateY(-2px)}
+.yt-facade:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.yt-facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .25s,transform .5s}
+.yt-facade:hover img{opacity:1;transform:scale(1.03)}
+.yt-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 10px 40px -8px rgba(0,0,0,.8)}
+.yt-play::after{content:"";position:absolute;left:25px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #1a1306}
+.video-gallery iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0}
+
+/* Video fallbacks */
+.video-gallery a.yt-watch{position:static;width:auto;height:auto;display:inline-block;margin-top:8px;font-size:.85rem;color:var(--gold);text-decoration:none}
+.video-gallery:hover a.yt-watch{background:none}
+.video-gallery a.yt-watch:hover{color:var(--gold2);text-decoration:underline}
+.yt-facade.yt-nothumb{background:linear-gradient(160deg,#10131a,#07080b)}
+
+/* Hero: social icons aligned with the heading, BandTracks button */
+.header .social-icons{justify-content:flex-start;max-width:none;gap:26px;padding-top:28px!important;margin:0 0 0 -15px}
+.header .social-icons .social-item{line-height:1}
+.header .social-icons .social-link{display:inline-block;font-size:18px;line-height:1}
+.header .hero-btn{display:inline-block;padding:12px 34px;font-size:1rem;letter-spacing:.5px;text-decoration:none}
+@media (max-width:767.98px){
+  .header .social-icons{margin:0;padding-left:0;padding-top:24px!important}
+  .header .hero-btn{padding:11px 28px}
+}
+
+/* Responsive spacing: same side margins and section padding on every screen */
+#videos{padding:80px 0}
+#contact{padding:70px 0 30px}
+.video-gallery{margin-bottom:6px}
+.yt-facade,.video-gallery iframe{max-width:100%}
+img{max-width:100%;height:auto}
+@media (max-width:991.98px){
+  .about-section .about-card{padding:48px 28px}
+  .about-section .about-card:not(:last-child){border-right:none}
+  #videos{padding:64px 0}
+}
+@media (max-width:767.98px){
+  .container{padding-left:20px;padding-right:20px}
+  .about-section .about-card{padding:44px 20px}
+  #videos{padding:52px 0}
+  #contact{padding:52px 0 24px}
+  .section{padding:52px 0}
+  .header .container{padding-left:20px;padding-right:20px}
+}
+.contact-info-card{margin-top:28px}
+@media (min-width:992px){.contact-info-card{margin-top:0}}

@@ -115,7 +115,13 @@
     <!-- font icons -->
     <link rel="stylesheet" href="assets/vendors/themify-icons/css/themify-icons.css">
     <!-- Bootstrap + JohnDoe main styles -->
-	<link rel="stylesheet" href="assets/css/johndoe.css">
+	<link rel="preload" as="image" href="assets/imgs/header.webp" type="image/webp" media="(min-width:768px)">
+    <link rel="preload" as="image" href="assets/imgs/header-sm.webp" type="image/webp" media="(max-width:767.98px)">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;600&display=swap">
+    <link rel="stylesheet" href="assets/css/johndoe.min.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
 
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -124,7 +130,7 @@
 
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
     <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#07080b">
 </head>
 <body data-spy="scroll" data-target=".navbar" data-offset="40" id="home">
     
@@ -140,6 +146,7 @@
                 <a href="https://youtube.com/@kiranviolin?si=71mpgWvEf9Qq523b" target="_blank"> <h1 class="header-title">Kiran Violin</h1></a>
                 <h6 class="header-mono" >Violinist | Musician</h6>
                 <!--<button onclick="window.location.href='https://alvo.chat/4C2C';" class="btn btn-primary btn-rounded">Book Program</button>-->
+                <a href="bandtracks/index.html" class="btn btn-primary btn-rounded hero-btn">BandTracks</a>
             </div>
         </div>
     </header>
@@ -162,7 +169,7 @@
                     
                 </ul>
                 <ul class="navbar-nav brand">
-                    <img src="assets/imgs/avatar.jpg" alt="" class="brand-img" alt="Kiran Violin">
+                    <img src="assets/imgs/avatar-brand.webp" width="170" height="170" alt="" class="brand-img" alt="Kiran Violin">
                     <li class="brand-txt">
                         <h5 class="brand-title">Kiran Violin</h5>
                         <div class="brand-subtitle">Violinist | Musician</div>
@@ -241,46 +248,28 @@
         <div class="videos" style="border: 10px;">
             <div class="row" >
         
-                <div class="col-xl-4" style="margin-bottom: 8px;">
-                    <div class="video-gallery">
-                    <a href="javascript:void(0);" class="youtube-link" youtubeid="o2O5Fl99q4g"></a>
-                        <iframe width="100%" height="220" src="https://www.youtube.com/embed/o2O5Fl99q4g" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
+                <div class="col-md-6 col-xl-4" style="margin-bottom: 8px;">
+                    <div class="video-gallery"><button type="button" class="yt-facade" data-yt="o2O5Fl99q4g" aria-label="Play video"><img src="https://i.ytimg.com/vi/o2O5Fl99q4g/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="yt-play" aria-hidden="true"></span></button><a class="yt-watch" href="https://www.youtube.com/watch?v=o2O5Fl99q4g" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div>
                 </div>
                 
-                <div class="col-xl-4" style="margin-bottom: 8px;">
-                    <div class="video-gallery">
-                    <a href="javascript:void(0);" class="youtube-link" youtubeid="IS8_wrpv10k"></a>
-                        <iframe width="100%" height="220" src="https://www.youtube.com/embed/IS8_wrpv10k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
+                <div class="col-md-6 col-xl-4" style="margin-bottom: 8px;">
+                    <div class="video-gallery"><button type="button" class="yt-facade" data-yt="IS8_wrpv10k" aria-label="Play video"><img src="https://i.ytimg.com/vi/IS8_wrpv10k/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="yt-play" aria-hidden="true"></span></button><a class="yt-watch" href="https://www.youtube.com/watch?v=IS8_wrpv10k" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div>
                 </div>
                 
-                <div class="col-xl-4" style="margin-bottom: 8px;">
-                    <div class="video-gallery">
-                    <a href="javascript:void(0);" class="youtube-link" youtubeid="SlGAUI-y9hE"></a>
-                        <iframe width="100%" height="220" src="https://www.youtube.com/embed/SlGAUI-y9hE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
+                <div class="col-md-6 col-xl-4" style="margin-bottom: 8px;">
+                    <div class="video-gallery"><button type="button" class="yt-facade" data-yt="SlGAUI-y9hE" aria-label="Play video"><img src="https://i.ytimg.com/vi/SlGAUI-y9hE/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="yt-play" aria-hidden="true"></span></button><a class="yt-watch" href="https://www.youtube.com/watch?v=SlGAUI-y9hE" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div>
                 </div>
 
-                <div class="col-xl-4" style="margin-bottom: 8px;">
-                    <div class="video-gallery">
-                    <a href="javascript:void(0);" class="youtube-link" youtubeid="Cgbo8WgnS48"></a>
-                        <iframe width="100%" height="220" src="https://www.youtube.com/embed/Cgbo8WgnS48" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
+                <div class="col-md-6 col-xl-4" style="margin-bottom: 8px;">
+                    <div class="video-gallery"><button type="button" class="yt-facade" data-yt="Cgbo8WgnS48" aria-label="Play video"><img src="https://i.ytimg.com/vi/Cgbo8WgnS48/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="yt-play" aria-hidden="true"></span></button><a class="yt-watch" href="https://www.youtube.com/watch?v=Cgbo8WgnS48" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div>
                 </div>
 
-                <div class="col-xl-4" style="margin-bottom: 8px;">
-                    <div class="video-gallery">
-                    <a href="javascript:void(0);" class="youtube-link" youtubeid="VrZJi6vX0B4"></a>
-                        <iframe width="100%" height="220" src="https://www.youtube.com/embed/VrZJi6vX0B4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
+                <div class="col-md-6 col-xl-4" style="margin-bottom: 8px;">
+                    <div class="video-gallery"><button type="button" class="yt-facade" data-yt="VrZJi6vX0B4" aria-label="Play video"><img src="https://i.ytimg.com/vi/VrZJi6vX0B4/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="yt-play" aria-hidden="true"></span></button><a class="yt-watch" href="https://www.youtube.com/watch?v=VrZJi6vX0B4" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div>
                 </div>
 
-                <div class="col-xl-4" style="margin-bottom: 8px;">
-                    <div class="video-gallery">
-                    <a href="javascript:void(0);" class="youtube-link" youtubeid="7fl4NawOB0M"></a>
-                        <iframe width="100%" height="220" src="https://www.youtube.com/embed/lR6rXoqiXpQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
+                <div class="col-md-6 col-xl-4" style="margin-bottom: 8px;">
+                    <div class="video-gallery"><button type="button" class="yt-facade" data-yt="lR6rXoqiXpQ" aria-label="Play video"><img src="https://i.ytimg.com/vi/lR6rXoqiXpQ/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="yt-play" aria-hidden="true"></span></button><a class="yt-watch" href="https://www.youtube.com/watch?v=lR6rXoqiXpQ" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div>
                 </div>
         
             </div>
@@ -296,7 +285,7 @@
                 <div class="portfolio-container"> 
                     <div class="col-md-6 col-lg-4 web new">
                         <div class="portfolio-item">
-                            <img src="assets/imgs/web-1.jpg" class="img-fluid" alt="Kiran Violin">
+                            <img src="assets/imgs/web-1.webp" width="750" height="1126" loading="lazy" decoding="async" class="img-fluid" alt="Kiran Violin">
                             <div class="content-holder">
                                 <a class="img-popup" href="assets/imgs/web-1.jpg"></a>
                                 <div class="text-holder">
@@ -308,7 +297,7 @@
                     </div>
                     <div class="col-md-6 col-lg-4 web new">
                         <div class="portfolio-item">
-                            <img src="assets/imgs/web-2.jpg" class="img-fluid" alt="Kiran Violin">
+                            <img src="assets/imgs/web-2.webp" width="749" height="592" loading="lazy" decoding="async" class="img-fluid" alt="Kiran Violin">
                             <div class="content-holder">
                                 <a class="img-popup" href="assets/imgs/web-2.jpg"></a>
                                 <div class="text-holder">
@@ -320,7 +309,7 @@
                     </div>
                     <div class="col-md-6 col-lg-4 advertising new">
                         <div class="portfolio-item">
-                            <img src="assets/imgs/advertising-2.jpg" class="img-fluid" alt="Kiran Violin">                         
+                            <img src="assets/imgs/advertising-2.webp" width="750" height="530" loading="lazy" decoding="async" class="img-fluid" alt="Kiran Violin">                         
                             <div class="content-holder">
                                 <a class="img-popup" href="assets/imgs/advertising-2.jpg"></a>
                                 <div class="text-holder">
@@ -330,34 +319,9 @@
                             </div>    
                         </div>              
                     </div> 
-                    <div class="col-md-6 col-lg-4 web">
-                        <div class="portfolio-item">
-                            <img src="assets/imgs/web-4.jpg" class="img-fluid" alt="Kiran Violin">
-                            <div class="content-holder">
-                                <a class="img-popup" href="assets/imgs/web-4.jpg"></a>
-                                <div class="text-holder">
-                                    <h6 class="title">WEB</h6>
-                                    <p class="subtitle">Expedita corporis doloremque velit in totam!</p>
-                                </div>
-                            </div>
-                        </div>                                                     
-                    </div>
-
-                    <div class="col-md-6 col-lg-4 advertising"> 
-                        <div class="portfolio-item">
-                            <img src="assets/imgs/advertising-1.jpg" class="img-fluid" alt="Kiran Violin">                               
-                            <div class="content-holder">
-                                <a class="img-popup" href="assets/imgs/advertising-1.jpg"></a>
-                                <div class="text-holder">
-                                    <h6 class="title">Chenda violin</h6>
-                                    <p class="subtitle"></p>
-                                </div>
-                            </div>
-                        </div>                                                       
-                    </div> 
                     <div class="col-md-6 col-lg-4 web new">
                         <div class="portfolio-item">
-                            <img src="assets/imgs/web-3.jpg" class="img-fluid" alt="Kiran Violin">  
+                            <img src="assets/imgs/web-3.webp" width="744" height="523" loading="lazy" decoding="async" class="img-fluid" alt="Kiran Violin">  
                            <div class="content-holder">
                                 <a class="img-popup" href="assets/imgs/web-3.jpg"></a>
                                 <div class="text-holder">
@@ -369,7 +333,7 @@
                     </div>
                     <div class="col-md-6 col-lg-4 advertising new">
                         <div class="portfolio-item">
-                            <img src="assets/imgs/advertising-3.jpg" class="img-fluid" alt="Kiran Violin">       
+                            <img src="assets/imgs/advertising-3.webp" width="750" height="530" loading="lazy" decoding="async" class="img-fluid" alt="Kiran Violin">       
                            <div class="content-holder">
                                 <a class="img-popup" href="assets/imgs/advertising-3.jpg"></a>
                                 <div class="text-holder">
@@ -381,7 +345,7 @@
                     </div> 
                     <div class="col-md-6 col-lg-4 advertising new"> 
                         <div class="portfolio-item">
-                            <img src="assets/imgs/advertising-4.jpg" class="img-fluid" alt="Kiran Violin">            
+                            <img src="assets/imgs/advertising-4.webp" width="750" height="562" loading="lazy" decoding="async" class="img-fluid" alt="Kiran Violin">            
                             <div class="content-holder">
                                 <a class="img-popup" href="assets/imgs/advertising-4.jpg"></a>
                                 <div class="text-holder">
@@ -394,7 +358,7 @@
                     </div> 
                     <div class="col-md-6 col-lg-4 branding new">
                         <div class="portfolio-item">
-                            <img src="assets/imgs/branding-1.jpg" class="img-fluid" alt="Kiran Violin">                        
+                            <img src="assets/imgs/branding-1.webp" width="693" height="483" loading="lazy" decoding="async" class="img-fluid" alt="Kiran Violin">                        
                             <div class="content-holder">
                                 <a class="img-popup" href="assets/imgs/branding-1.jpg"></a>
                                 <div class="text-holder">
@@ -404,21 +368,9 @@
                             </div> 
                         </div>
                     </div> 
-                    <div class="col-md-6 col-lg-4 branding">
-                        <div class="portfolio-item">
-                            <img src="assets/imgs/branding-2.jpg" class="img-fluid" alt="Kiran Violin">  
-                            <div class="content-holder">
-                                <a class="img-popup" href="assets/imgs/branding-2.jpg"></a>
-                                <div class="text-holder">
-                                    <h6 class="title">BRANDING</h6>
-                                    <p class="subtitle">Expedita corporis doloremque velit in totam!</p>
-                                </div>
-                            </div>
-                        </div>                                                     
-                    </div> 
                     <div class="col-md-6 col-lg-4 branding new">
                         <div class="portfolio-item">
-                            <img src="assets/imgs/branding-3.jpg" class="img-fluid" alt="Kiran Violin">   
+                            <img src="assets/imgs/branding-3.webp" width="750" height="500" loading="lazy" decoding="async" class="img-fluid" alt="Kiran Violin">   
                             <div class="content-holder">
                                 <a class="img-popup" href="assets/imgs/branding-3.jpg"></a>
                                 <div class="text-holder">
@@ -427,30 +379,6 @@
                                 </div>
                             </div>
                         </div>                                                    
-                    </div> 
-                    <div class="col-md-6 col-lg-4 branding">
-                        <div class="portfolio-item">
-                            <img src="assets/imgs/branding-4.jpg" class="img-fluid" alt="Kiran Violin">                      
-                            <div class="content-holder">
-                                <a class="img-popup" href="assets/imgs/branding-4.jpg"></a>
-                                <div class="text-holder">
-                                    <h6 class="title">BRANDING</h6>
-                                    <p class="subtitle">Expedita corporis doloremque velit in totam!</p>
-                                </div>
-                            </div>
-                        </div>                                                      
-                    </div> 
-                    <div class="col-md-6 col-lg-4 branding">
-                        <div class="portfolio-item">
-                            <img src="assets/imgs/branding-5.jpg" class="img-fluid" alt="Kiran Violin">          
-                            <div class="content-holder">
-                                <a class="img-popup" href="assets/imgs/branding-5.jpg"></a>
-                                <div class="text-holder">
-                                    <h6 class="title">BRANDING</h6>
-                                    <p class="subtitle">Expedita corporis doloremque velit in totam!</p>
-                                </div>
-                            </div>
-                        </div>                                                   
                     </div>
                 </div> 
             </div>  
@@ -476,7 +404,7 @@
                                 <input class="form-control" type="email" name="email" placeholder="Email *" required>
                             </div>
                             <div class="form-group">
-                                <textarea class="form-control" name="message" id=" placeholder="Message *" rows="7" required></textarea>
+                                <textarea class="form-control" name="message" placeholder="Message *" rows="7" required></textarea>
                             </div>
                             <div class="form-group">
                             <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
@@ -533,31 +461,13 @@
         </div>
     </footer>
     
-	<!-- core  -->
-    <script src="assets/vendors/jquery/jquery-3.4.1.js"></script>
-    <script src="assets/vendors/bootstrap/bootstrap.bundle.js"></script>
-
-    <!-- bootstrap 3 affix -->
-    <script src="assets/vendors/bootstrap/bootstrap.affix.js"></script>
-
-    <!-- Isotope  -->
-    <script src="assets/vendors/isotope/isotope.pkgd.js"></script>
-    
-    <!-- Google mpas 
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCtme10pzgKSPeJVJrG1O3tjR6lk98o4w8&callback=initMap"></script>
--->
-    <!-- JohnDoe js -->
-    <script src="assets/js/johndoe.js"></script>
-
-    <link rel="stylesheet" href="files/youtube-popup.css">
-    <link rel="stylesheet" href="files/grt-youtube-popup.css">
-    <script src="files/grt-youtube-popup.js"></script>
-    <script>
-        $(".youtube-link").grtyoutube({
-            autoplay:true,
-            theme:"dark"
-        });
-    </script>
+	<!-- core: minified and deferred so the page paints first -->
+    <script defer src="assets/vendors/jquery/jquery-3.4.1.min.js"></script>
+    <script defer src="assets/vendors/bootstrap/bootstrap.bundle.min.js"></script>
+    <script defer src="assets/vendors/bootstrap/bootstrap.affix.js"></script>
+    <script defer src="assets/vendors/isotope/isotope.pkgd.min.js"></script>
+    <script defer src="assets/js/johndoe.js"></script>
+    <script defer src="assets/js/perf.js"></script>
 
 </body>
 </html>
