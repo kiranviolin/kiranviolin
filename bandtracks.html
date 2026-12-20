@@ -416,6 +416,53 @@ footer strong{color:var(--gold2);font-weight:600}
     var done=function(){keyOk.textContent="Key copied."};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(keyText.value).then(done,function(){document.execCommand("copy");done()});
     else{document.execCommand("copy");done()}});
+  function pdfEsc(t){return String(t).replace(/[^\x20-\x7E\xA0-\xFF]/g,"?").replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)")}
+  function buildPdf(d,until,pay){
+    var ops=[];
+    function T(font,size,x,y,text,rgb){ops.push((rgb||"0.1 0.1 0.1")+" rg BT /"+font+" "+size+" Tf "+x+" "+y+" Td ("+pdfEsc(text)+") Tj ET")}
+    ops.push("0.84 0.70 0.42 rg 56 800 483 4 re f");
+    T("F2",24,56,765,"Thank you for your purchase");
+    T("F1",12,56,742,"Your BandTracks licence is ready.","0.35 0.35 0.35");
+    T("F2",11,56,700,"Name");T("F1",11,150,700,d.name);
+    T("F2",11,56,680,"Machine ID");T("F3",11,150,680,d.machineId);
+    T("F2",11,56,660,"Valid until");T("F1",11,150,660,until);
+    T("F2",11,56,640,"Payment ID");T("F1",11,150,640,pay);
+    T("F2",13,56,600,"Your licence key");
+    var lines=[],k=d.key;for(var i=0;i<k.length;i+=76)lines.push(k.slice(i,i+76));
+    var top=582,bottom=top-(lines.length-1)*14-12;
+    ops.push("0.95 0.95 0.95 rg 48 "+(bottom-6)+" 499 "+(top-bottom+22)+" re f");
+    lines.forEach(function(l,n){T("F3",10,56,top-n*14,l)});
+    var y=bottom-44;
+    T("F2",13,56,y,"How to activate");
+    ["1. Open BandTracks on the Mac with the Machine ID shown above.","2. Go to the licence screen.","3. Paste the key and the app unlocks."].forEach(function(l,n){T("F1",11,56,y-24-n*18,l)});
+    y=y-24-3*18-20;
+    T("F1",10,56,y,"Keep this file safe. The key works only on the Mac with this Machine ID.","0.35 0.35 0.35");
+    T("F1",10,56,y-16,"Need help? WhatsApp +91 8086980338 or visit www.kiranviolin.com","0.35 0.35 0.35");
+    var stream=ops.join("\n");
+    var objs=[
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >> >> /Contents 4 0 R >>",
+      "<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>"];
+    var out="%PDF-1.4\n",offs=[];
+    objs.forEach(function(o,n){offs.push(out.length);out+=(n+1)+" 0 obj\n"+o+"\nendobj\n"});
+    var xref=out.length;
+    out+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n";
+    offs.forEach(function(o){out+=("0000000000"+o).slice(-10)+" 00000 n \n"});
+    out+="trailer\n<< /Size "+(objs.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+    var bytes=new Uint8Array(out.length);for(var j=0;j<out.length;j++)bytes[j]=out.charCodeAt(j)&255;
+    return bytes}
+  function saveKeyFile(d,until){
+    try{
+      var url=URL.createObjectURL(new Blob([buildPdf(d,until,lastPay)],{type:"application/pdf"}));
+      var a=document.createElement("a");a.href=url;a.download="BandTracks-licence.pdf";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url)},4000);
+    }catch(e){}
+  }
   function showKey(res,tries){
     tries=tries||0;lastPay=res.razorpay_payment_id;
     keyText.value="Making your key…";keyOk.textContent="";keyErr.textContent="";keyCopy.disabled=true;
@@ -427,7 +474,9 @@ footer strong{color:var(--gold2);font-weight:600}
     .then(function(d){
       keyText.value=d.key;keyCopy.disabled=false;
       keyTitle.textContent="Your BandTracks licence key";
-      keyInfo.textContent="Open BandTracks, go to the licence screen, paste this key and the app unlocks. Valid until "+new Date(d.validUntil).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"})+".";
+      var until=new Date(d.validUntil).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+      keyInfo.textContent="Open BandTracks, go to the licence screen, paste this key and the app unlocks. Valid until "+until+".";
+      saveKeyFile(d,until);keyOk.textContent="A PDF copy of your key was saved to your Downloads as BandTracks-licence.pdf";
     })
     .catch(function(x){
       if(x.status===409&&tries<4){setTimeout(function(){showKey(res,tries+1)},3000);return}
