@@ -538,6 +538,8 @@ footer strong{color:var(--gold2);font-weight:600}
       setTimeout(function(){btns.forEach(function(x){x.textContent=x.dataset.label});busy=false},6000);
     },DELAY);
   })});
+  // Opened from the BandTracks app (bandtracks.html?download=1): start the download by itself.
+  if(/[?&]download=1(&|$)/.test(location.search)&&btns.length&&!IOS){setTimeout(function(){btns[0].click()},800)}
 })();
 </script>
 </body></html>
